@@ -5,12 +5,15 @@ import (
 	"math/big"
 
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/calc"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common"
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/constants"
 	"github.com/gagliardetto/solana-go"
 )
 
 // BondingCurveAccount represents the bonding curve state
 type BondingCurveAccount struct {
+	CreatedAtSlot        uint64
+	TaxExemptCreator     solana.PublicKey
 	Discriminator        uint8
 	Account              solana.PublicKey
 	VirtualTokenReserves uint64
@@ -27,6 +30,7 @@ type BondingCurveAccount struct {
 
 // PumpFunParams represents PumpFun protocol specific parameters
 type PumpFunParams struct {
+	Block0Fee                 *common.PumpBlock0Fee
 	Version                   constants.PumpFunVersion
 	QuoteTokenProgram         solana.PublicKey
 	MinimumOutputAmount       *uint64

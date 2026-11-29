@@ -168,8 +168,6 @@ func swqosTypeName(swqosType SwqosType) string {
 	switch swqosType {
 	case SwqosTypeJito:
 		return "Jito"
-	case SwqosTypeNextBlock:
-		return "NextBlock"
 	case SwqosTypeZeroSlot:
 		return "ZeroSlot"
 	case SwqosTypeTemporal:
@@ -194,10 +192,6 @@ func swqosTypeName(swqosType SwqosType) string {
 		return "Speedlanding"
 	case SwqosTypeHelius:
 		return "Helius"
-	case SwqosTypeSolami:
-		return "Solami"
-	case SwqosTypeLunarLander:
-		return "LunarLander"
 	case SwqosTypeGlaive:
 		return "Glaive"
 	case SwqosTypeDefault:
@@ -228,65 +222,6 @@ func (c *senderBackedExtClient) SubmitTransaction(ctx context.Context, tx []byte
 }
 
 // ===== Additional Provider Implementations =====
-
-// NextBlockExtClient NextBlock extended SWQOS client (stats-tracking)
-type NextBlockExtClient struct {
-	SwqosProviderBase
-	apiURL string
-}
-
-// NewNextBlockExtClient creates new NextBlock extended client
-func NewNextBlockExtClient(config *SwqosConfigExtended) *NextBlockExtClient {
-	url := config.URL
-	if url == "" {
-		url = "https://api.nextblock.io"
-	}
-	return &NextBlockExtClient{
-		SwqosProviderBase: SwqosProviderBase{config: config},
-		apiURL:            url,
-	}
-}
-
-// SubmitTransaction submits transaction via NextBlock
-func (c *NextBlockExtClient) SubmitTransaction(ctx context.Context, tx []byte, tip uint64) (*TransactionResult, error) {
-	c.RateLimitCheck()
-	start := time.Now()
-
-	encoded := base64.StdEncoding.EncodeToString(tx)
-	payload := map[string]interface{}{"transaction": encoded, "tip": tip}
-	jsonData, _ := json.Marshal(payload)
-
-	req, _ := http.NewRequestWithContext(ctx, "POST", c.apiURL+"/api/v1/submit", strings.NewReader(string(jsonData)))
-	req.Header.Set("Content-Type", "application/json")
-	if c.config.APIKey != "" {
-		req.Header.Set("Authorization", "Bearer "+c.config.APIKey)
-	}
-
-	resp, err := getHTTPClient().Do(req)
-	latency := time.Since(start).Milliseconds()
-
-	if err != nil {
-		c.UpdateStats(false, latency, err.Error())
-		return nil, err
-	}
-	defer resp.Body.Close()
-
-	body, _ := io.ReadAll(resp.Body)
-	var result struct {
-		Signature string `json:"signature"`
-		Error     string `json:"error"`
-	}
-	json.Unmarshal(body, &result)
-
-	if result.Error != "" {
-		c.UpdateStats(false, latency, result.Error)
-		return &TransactionResult{Success: false, Provider: "NextBlock", LatencyMs: latency, Error: result.Error}, nil
-	}
-
-	sig, _ := solana.SignatureFromBase58(result.Signature)
-	c.UpdateStats(true, latency, "")
-	return &TransactionResult{Signature: sig, Success: true, Provider: "NextBlock", LatencyMs: latency}, nil
-}
 
 // Node1ExtClient Node1 extended SWQOS client (stats-tracking)
 type Node1ExtClient struct {
@@ -623,42 +558,6 @@ func (c *SpeedlandingExtClient) SubmitTransaction(ctx context.Context, tx []byte
 	return &TransactionResult{Signature: sig, Success: true, Provider: "Speedlanding", LatencyMs: latency}, nil
 }
 
-// SolamiExtClient Solami extended SWQOS client (stats-tracking)
-type SolamiExtClient struct {
-	SwqosProviderBase
-	apiURL string
-}
-
-// NewSolamiExtClient creates new Solami extended client
-func NewSolamiExtClient(config *SwqosConfigExtended) *SolamiExtClient {
-	url := config.URL
-	if url == "" {
-		url = "beam.solami.dev:11000"
-	}
-	return &SolamiExtClient{
-		SwqosProviderBase: SwqosProviderBase{config: config},
-		apiURL:            url,
-	}
-}
-
-// SubmitTransaction submits transaction via Solami
-func (c *SolamiExtClient) SubmitTransaction(ctx context.Context, tx []byte, tip uint64) (*TransactionResult, error) {
-	c.RateLimitCheck()
-	start := time.Now()
-
-	client := NewSolamiClient(c.apiURL, c.config.APIKey)
-	sig, err := client.SendTransaction(ctx, TradeTypeBuy, tx, false)
-	latency := time.Since(start).Milliseconds()
-
-	if err != nil {
-		c.UpdateStats(false, latency, err.Error())
-		return nil, err
-	}
-
-	c.UpdateStats(true, latency, "")
-	return &TransactionResult{Signature: sig, Success: true, Provider: "Solami", LatencyMs: latency}, nil
-}
-
 // TritonClient Triton SWQOS client
 type TritonClient struct {
 	SwqosProviderBase
@@ -954,8 +853,6 @@ func (f *SwqosProviderFactory) CreateProvider(config *SwqosConfigExtended) (inte
 		return newSenderBackedExtClient(config, "")
 	case SwqosTypeZeroSlot:
 		return newSenderBackedExtClient(config, "")
-	case SwqosTypeNextBlock:
-		return NewNextBlockExtClient(config), nil
 	case SwqosTypeTemporal:
 		return newSenderBackedExtClient(config, "")
 	case SwqosTypeNode1:
@@ -974,10 +871,6 @@ func (f *SwqosProviderFactory) CreateProvider(config *SwqosConfigExtended) (inte
 		return newSenderBackedExtClient(config, "")
 	case SwqosTypeSpeedlanding:
 		return NewSpeedlandingExtClient(config), nil
-	case SwqosTypeSolami:
-		return NewSolamiExtClient(config), nil
-	case SwqosTypeLunarLander:
-		return newSenderBackedExtClient(config, "")
 	case SwqosTypeGlaive:
 		return newSenderBackedExtClient(config, "")
 	case SwqosTypeHelius:

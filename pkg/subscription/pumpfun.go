@@ -124,6 +124,7 @@ var pumpWSOL = solana.MustPublicKeyFromBase58("So1111111111111111111111111111111
 var pumpUSDC = solana.MustPublicKeyFromBase58("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v")
 
 type CachedPumpFunState struct {
+	Block0Fee                                    *common.PumpBlock0Fee
 	Curve                                        *common.BondingCurveAccount
 	Mint, Quote, TokenProgram, QuoteTokenProgram solana.PublicKey
 	BuyFees, SellFees                            PumpFunCurrentFees
@@ -218,7 +219,14 @@ func (s *AccountCacheSnapshot) PumpFun(h PoolTradeHint, ctx CacheReadContext) (C
 	if err = s.AssertUsable(); err != nil {
 		return empty, err
 	}
-	return CachedPumpFunState{c, mint, quote, accounts[0].Owner, accounts[1].Owner, buy, sell}, nil
+	var block0 *common.PumpBlock0Fee
+	if len(g.Data) >= 1096 {
+		block0, err = common.DecodePumpBlock0Fee(g.Data, ctx.Slot)
+		if err != nil {
+			return empty, err
+		}
+	}
+	return CachedPumpFunState{block0, c, mint, quote, accounts[0].Owner, accounts[1].Owner, buy, sell}, nil
 }
 
 type CachedPumpFunQuote struct {
@@ -226,7 +234,7 @@ type CachedPumpFunQuote struct {
 	Fees                                                 PumpFunCurrentFees
 }
 
-func QuoteCachedPumpFunExactIn(s CachedPumpFunState, amount uint64, buy bool, slippage uint16) (CachedPumpFunQuote, error) {
+func QuoteCachedPumpFunExactIn(s CachedPumpFunState, amount uint64, buy bool, slippage uint16, payer ...solana.PublicKey) (CachedPumpFunQuote, error) {
 	empty := CachedPumpFunQuote{}
 	if amount == 0 || slippage > 9999 || s.Curve == nil || s.Curve.Complete || s.Curve.VirtualTokenReserves == 0 || s.Curve.VirtualSolReserves == 0 {
 		return empty, errors.New("invalid PumpFun exact-in request")
@@ -235,6 +243,15 @@ func QuoteCachedPumpFunExactIn(s CachedPumpFunState, amount uint64, buy bool, sl
 	if buy {
 		f = s.BuyFees
 	}
+	var user solana.PublicKey
+	if len(payer) > 0 {
+		user = payer[0]
+	}
+	tax := s.Block0Fee.EffectiveBps(s.Curve.CreatedAtSlot, s.Curve.TaxExemptCreator, [32]byte(user))
+	if tax > 10000 || f.ProtocolFeeBps > 10000-tax {
+		return empty, errors.New("invalid PumpFun block0 fee rate")
+	}
+	f.ProtocolFeeBps += tax
 	creator := f.CreatorFeeBps
 	if s.Curve.Creator == [32]byte{} {
 		creator = 0
@@ -296,7 +313,7 @@ func (s *AccountCacheSnapshot) preparePumpFunRouteLeg(h PoolTradeHint, ctx Cache
 		return empty, errors.New("PumpFun native quote requires cached trade settlement")
 	}
 	buy := h.InputMint == state.Quote
-	quote, err := QuoteCachedPumpFunExactIn(state, amount, buy, slippage)
+	quote, err := QuoteCachedPumpFunExactIn(state, amount, buy, slippage, payer)
 	if err != nil {
 		return empty, err
 	}
@@ -358,7 +375,7 @@ func (s *AccountCacheSnapshot) preparePumpFunRouteLeg(h PoolTradeHint, ctx Cache
 	if err != nil {
 		return empty, err
 	}
-	pp := &instruction.PumpFunParams{BondingCurve: &instruction.BondingCurve{Account: h.Pool, VirtualTokenReserves: state.Curve.VirtualTokenReserves, VirtualSolReserves: state.Curve.VirtualSolReserves, RealTokenReserves: state.Curve.RealTokenReserves, Creator: creator, IsMayhemMode: state.Curve.IsMayhemMode, IsCashbackCoin: state.Curve.IsCashbackCoin}, CreatorVault: vault, TokenProgram: state.TokenProgram, FeeRecipient: recipient, QuoteMint: state.Quote}
+	pp := &instruction.PumpFunParams{Block0Fee: state.Block0Fee, BondingCurve: &instruction.BondingCurve{Account: h.Pool, CreatedAtSlot: state.Curve.CreatedAtSlot, TaxExemptCreator: solana.PublicKey(state.Curve.TaxExemptCreator), VirtualTokenReserves: state.Curve.VirtualTokenReserves, VirtualSolReserves: state.Curve.VirtualSolReserves, RealTokenReserves: state.Curve.RealTokenReserves, Creator: creator, IsMayhemMode: state.Curve.IsMayhemMode, IsCashbackCoin: state.Curve.IsCashbackCoin}, CreatorVault: vault, TokenProgram: state.TokenProgram, FeeRecipient: recipient, QuoteMint: state.Quote}
 	if active != nil {
 		pp.FeeSharingCreatorVault = *active
 	}

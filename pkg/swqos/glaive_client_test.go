@@ -6,25 +6,9 @@ import (
 	soltradesdk "github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg"
 )
 
-func TestCreateLunarLanderAndGlaiveClients(t *testing.T) {
+func TestCreateGlaiveClient(t *testing.T) {
 	httpTransport := soltradesdk.SwqosTransportHTTP
 	factory := &ClientFactory{}
-
-	lunar, err := factory.CreateClient(soltradesdk.SwqosConfig{
-		Type:      soltradesdk.SwqosTypeLunarLander,
-		Region:    soltradesdk.SwqosRegionDefault,
-		APIKey:    "test-key",
-		Transport: &httpTransport,
-	}, "http://localhost:8899")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if lunar.GetSwqosType() != soltradesdk.SwqosTypeLunarLander {
-		t.Fatalf("lunar type: %v", lunar.GetSwqosType())
-	}
-	if lunar.MinTipSol() != MinTipLunarLander {
-		t.Fatalf("lunar tip: %v", lunar.MinTipSol())
-	}
 
 	glaive, err := factory.CreateClient(soltradesdk.SwqosConfig{
 		Type:          soltradesdk.SwqosTypeGlaive,

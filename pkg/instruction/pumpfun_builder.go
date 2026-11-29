@@ -29,7 +29,7 @@ var (
 	// PUMPFUN_EVENT_AUTHORITY is the event authority PDA
 	PUMPFUN_EVENT_AUTHORITY = solana.MustPublicKeyFromBase58("Ce6TQqeHC9p8KetsN6JsjHK7UTZk7nasjjnr7XxXp9F1")
 	// PUMPFUN_FEE_RECIPIENT is the standard fee recipient
-	PUMPFUN_FEE_RECIPIENT = solana.MustPublicKeyFromBase58("62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV")
+	PUMPFUN_FEE_RECIPIENT = solana.MustPublicKeyFromBase58("2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp")
 	// PUMPFUN_FEE_PROGRAM is the fee program
 	PUMPFUN_FEE_PROGRAM = solana.MustPublicKeyFromBase58("pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ")
 	// PUMPFUN_GLOBAL_VOLUME_ACCUMULATOR is the global volume accumulator
@@ -162,6 +162,8 @@ func GetCreator(creatorVaultPDA solana.PublicKey) solana.PublicKey {
 
 // BondingCurve represents the bonding curve data
 type BondingCurve struct {
+	CreatedAtSlot        uint64
+	TaxExemptCreator     solana.PublicKey
 	Complete             bool
 	QuoteMint            solana.PublicKey
 	Account              solana.PublicKey
@@ -175,6 +177,7 @@ type BondingCurve struct {
 
 // PumpFunParams contains parameters for PumpFun operations
 type PumpFunParams struct {
+	Block0Fee              *common.PumpBlock0Fee
 	Version                constants.PumpFunVersion
 	QuoteTokenProgram      solana.PublicKey
 	MinimumOutputAmount    *uint64
@@ -313,7 +316,7 @@ func pumpFunValidateV2SellQuoteMint(outputMint, quoteMint solana.PublicKey) erro
 
 func pumpFunFeeRecipient(pp *PumpFunParams) solana.PublicKey {
 	if constants.FeeRecipientOKForBondingCurveMode(pp.FeeRecipient, pp.BondingCurve != nil && pp.BondingCurve.IsMayhemMode) {
-		return pp.FeeRecipient
+		return constants.RotatePumpFeeRecipient(pp.FeeRecipient)
 	}
 	if pp.BondingCurve != nil && pp.BondingCurve.IsMayhemMode {
 		return GetPumpFunMayhemFeeRecipientRandom()
@@ -361,6 +364,7 @@ func PumpFunBuildBuyInstructions(params *PumpFunBuildBuyParams) ([]solana.Instru
 			bondingCurve.RealTokenReserves,
 			pumpFunUsablePubkey(creator),
 			params.InputAmount,
+			pp.block0FeeBps(params.Payer),
 		)
 	}
 
@@ -494,6 +498,7 @@ func PumpFunBuildSellInstructions(params *PumpFunBuildSellParams) ([]solana.Inst
 		bondingCurve.VirtualSolReserves,
 		pumpFunUsablePubkey(creator),
 		params.InputAmount,
+		pp.block0FeeBps(params.Payer),
 	)
 
 	// Calculate min SOL output
@@ -641,6 +646,7 @@ func PumpFunBuildBuyV2Instructions(params *PumpFunBuildBuyParams) ([]solana.Inst
 			bondingCurve.RealTokenReserves,
 			pumpFunUsablePubkey(creator),
 			params.InputAmount,
+			pp.block0FeeBps(params.Payer),
 		)
 	}
 	maxSolCost, _ := calc.CalculateWithSlippageBuy(params.InputAmount, params.SlippageBasisPoints)
@@ -762,6 +768,7 @@ func PumpFunBuildSellV2Instructions(params *PumpFunBuildSellParams) ([]solana.In
 		bondingCurve.VirtualSolReserves,
 		pumpFunUsablePubkey(creator),
 		params.InputAmount,
+		pp.block0FeeBps(params.Payer),
 	)
 	minSolOutput := solAmount
 	if params.FixedOutputAmount != nil {
@@ -969,3 +976,10 @@ func GetBuyPrice(
 
 // uint128 helper type for calculations
 type uint128 = uint64 // Simplified for Go implementation (may overflow for very large values)
+
+func (p *PumpFunParams) block0FeeBps(user solana.PublicKey) uint64 {
+	if p == nil || p.BondingCurve == nil {
+		return 0
+	}
+	return p.Block0Fee.EffectiveBps(p.BondingCurve.CreatedAtSlot, p.BondingCurve.TaxExemptCreator, user)
+}

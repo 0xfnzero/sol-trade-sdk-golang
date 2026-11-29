@@ -3,6 +3,7 @@ package subscription
 import (
 	"encoding/binary"
 	"encoding/json"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common"
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/instruction"
 	"github.com/gagliardetto/solana-go"
 	"os"
@@ -293,6 +294,24 @@ func TestOfficialPumpRouteFromFrozenCurves(t *testing.T) {
 				t.Fatal("auto and official differ")
 			}
 			wire = data
+		}
+	}
+}
+
+func TestCachedBlock0Quote(t *testing.T) {
+	creator, payer := solana.PublicKey{4}, solana.PublicKey{3}
+	s := CachedPumpFunState{Curve: &common.BondingCurveAccount{VirtualTokenReserves: 1000000000000, VirtualSolReserves: 30000000000, RealTokenReserves: 800000000000, CreatedAtSlot: 100, TaxExemptCreator: [32]byte(creator)}, Block0Fee: &common.PumpBlock0Fee{Block0TaxBps: 500, CurrentSlot: 100}, BuyFees: PumpFunCurrentFees{ProtocolFeeBps: 100}, SellFees: PumpFunCurrentFees{ProtocolFeeBps: 100}}
+	for _, buy := range []bool{true, false} {
+		taxed, e := QuoteCachedPumpFunExactIn(s, 1000000, buy, 100, payer)
+		if e != nil {
+			t.Fatal(e)
+		}
+		exempt, e := QuoteCachedPumpFunExactIn(s, 1000000, buy, 100, creator)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if taxed.EstimatedNetAmountOut >= exempt.EstimatedNetAmountOut || taxed.Fees.ProtocolFeeBps-exempt.Fees.ProtocolFeeBps != 500 {
+			t.Fatal("cached tax missing")
 		}
 	}
 }

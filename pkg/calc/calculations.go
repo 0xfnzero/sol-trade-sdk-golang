@@ -121,8 +121,9 @@ func GetBuyTokenAmountFromSolAmount(
 	realTokenReserves uint64,
 	hasCreator bool,
 	amount uint64,
+	block0FeeBps ...uint64,
 ) uint64 {
-	result, _ := GetBuyTokenAmountFromSolAmountU128(new(big.Int).SetUint64(virtualTokenReserves), new(big.Int).SetUint64(virtualSolReserves), new(big.Int).SetUint64(realTokenReserves), hasCreator, amount)
+	result, _ := GetBuyTokenAmountFromSolAmountU128(new(big.Int).SetUint64(virtualTokenReserves), new(big.Int).SetUint64(virtualSolReserves), new(big.Int).SetUint64(realTokenReserves), hasCreator, amount, block0FeeBps...)
 	return result
 }
 
@@ -132,8 +133,9 @@ func GetSellSolAmountFromTokenAmount(
 	virtualSolReserves uint64,
 	hasCreator bool,
 	amount uint64,
+	block0FeeBps ...uint64,
 ) uint64 {
-	result, _ := GetSellSolAmountFromTokenAmountU128(new(big.Int).SetUint64(virtualTokenReserves), new(big.Int).SetUint64(virtualSolReserves), hasCreator, amount)
+	result, _ := GetSellSolAmountFromTokenAmountU128(new(big.Int).SetUint64(virtualTokenReserves), new(big.Int).SetUint64(virtualSolReserves), hasCreator, amount, block0FeeBps...)
 	return result
 }
 

@@ -15,7 +15,6 @@ type TradeType = soltradesdk.TradeType
 
 const (
 	SwqosTypeJito         = soltradesdk.SwqosTypeJito
-	SwqosTypeNextBlock    = soltradesdk.SwqosTypeNextBlock
 	SwqosTypeZeroSlot     = soltradesdk.SwqosTypeZeroSlot
 	SwqosTypeTemporal     = soltradesdk.SwqosTypeTemporal
 	SwqosTypeBloxroute    = soltradesdk.SwqosTypeBloxroute
@@ -28,8 +27,6 @@ const (
 	SwqosTypeSoyas        = soltradesdk.SwqosTypeSoyas
 	SwqosTypeSpeedlanding = soltradesdk.SwqosTypeSpeedlanding
 	SwqosTypeHelius       = soltradesdk.SwqosTypeHelius
-	SwqosTypeSolami       = soltradesdk.SwqosTypeSolami
-	SwqosTypeLunarLander  = soltradesdk.SwqosTypeLunarLander
 	SwqosTypeGlaive       = soltradesdk.SwqosTypeGlaive
 	SwqosTypeDefault      = soltradesdk.SwqosTypeDefault
 
@@ -40,7 +37,6 @@ const (
 func GetAllSwqosTypes() []SwqosType {
 	return []SwqosType{
 		SwqosTypeJito,
-		SwqosTypeNextBlock,
 		SwqosTypeZeroSlot,
 		SwqosTypeTemporal,
 		SwqosTypeBloxroute,
@@ -53,8 +49,6 @@ func GetAllSwqosTypes() []SwqosType {
 		SwqosTypeSoyas,
 		SwqosTypeSpeedlanding,
 		SwqosTypeHelius,
-		SwqosTypeSolami,
-		SwqosTypeLunarLander,
 		SwqosTypeGlaive,
 		SwqosTypeDefault,
 	}
@@ -291,6 +285,8 @@ type BondingCurveAccount struct {
 	InitialVirtualQuoteReserves uint64
 	PostCompleteBaseOut         uint64
 	PostCompleteQuoteIn         uint64
+	CreatedAtSlot               uint64
+	TaxExemptCreator            [32]byte
 	Discriminator               uint64
 	Account                     [32]byte
 	VirtualTokenReserves        uint64
@@ -462,6 +458,13 @@ func DecodeBondingCurveAccount(data []byte, account [32]byte) *BondingCurveAccou
 	}
 	if len(body) >= 158 {
 		curve.PostCompleteQuoteIn = binary.LittleEndian.Uint64(body[150:158])
+		if len(body) > 158 && len(body) < 198 {
+			return nil
+		}
+		if len(body) >= 198 {
+			curve.CreatedAtSlot = binary.LittleEndian.Uint64(body[158:166])
+			copy(curve.TaxExemptCreator[:], body[166:198])
+		}
 	}
 	return curve
 }

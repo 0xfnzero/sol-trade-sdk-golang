@@ -2,6 +2,7 @@ package instruction
 
 import (
 	"encoding/binary"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common"
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/constants"
 	"github.com/gagliardetto/solana-go"
 	"strings"
@@ -136,5 +137,63 @@ func TestV3NativeMaximumInputAndSettlement(t *testing.T) {
 	}
 	if _, err := PumpFunBuildSellInstructions(&PumpFunBuildSellParams{Payer: payer, InputMint: mint, OutputMint: constants.WSOL_TOKEN_ACCOUNT, InputAmount: 10000, ProtocolParams: &p}); err == nil {
 		t.Fatal("direct WSOL sell accepted")
+	}
+}
+
+func TestBlock0AllVersions(t *testing.T) {
+	mint, payer, creator := solana.PublicKey{1}, solana.PublicKey{3}, solana.PublicKey{4}
+	raw := make([]byte, 206)
+	copy(raw, []byte{23, 183, 248, 55, 96, 216, 172, 96})
+	binary.LittleEndian.PutUint64(raw[166:], 100)
+	copy(raw[174:], creator[:])
+	c := common.DecodeBondingCurveAccount(raw, [32]byte{})
+	if c == nil || c.CreatedAtSlot != 100 || c.TaxExemptCreator != [32]byte(creator) {
+		t.Fatal(c)
+	}
+	if common.DecodeBondingCurveAccount(raw[:205], [32]byte{}) != nil {
+		t.Fatal("accepted truncated curve")
+	}
+	g := make([]byte, 1104)
+	copy(g, []byte{167, 232, 232, 177, 200, 108, 114, 127})
+	binary.LittleEndian.PutUint64(g[1096:], 500)
+	fee, err := common.DecodePumpBlock0Fee(g, 100)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fee.EffectiveBps(100, creator, creator) != 0 || (&common.PumpBlock0Fee{Block0TaxBps: 500, CurrentSlot: 101}).EffectiveBps(100, creator, payer) != 0 {
+		t.Fatal("exemption")
+	}
+	for _, v := range []constants.PumpFunVersion{constants.PumpFunLegacy, constants.PumpFunV2, constants.PumpFunV3} {
+		p := PumpFunParams{Version: v, BondingCurve: &BondingCurve{Account: GetBondingCurvePDA(mint), VirtualTokenReserves: 1000000000000, VirtualSolReserves: 30000000000, RealTokenReserves: 800000000000, Creator: payer, CreatedAtSlot: 100, TaxExemptCreator: creator}, CreatorVault: creator, TokenProgram: solana.Token2022ProgramID}
+		for _, buy := range []bool{true, false} {
+			build := func() uint64 {
+				var ixs []solana.Instruction
+				var err error
+				if buy {
+					ixs, err = PumpFunBuildBuyInstructions(&PumpFunBuildBuyParams{Payer: payer, InputMint: constants.SOL_TOKEN_ACCOUNT, OutputMint: mint, InputAmount: 1000000, ProtocolParams: &p, UseExactSolAmount: true})
+				} else {
+					ixs, err = PumpFunBuildSellInstructions(&PumpFunBuildSellParams{Payer: payer, OutputMint: constants.SOL_TOKEN_ACCOUNT, InputMint: mint, InputAmount: 1000000, ProtocolParams: &p})
+				}
+				if err != nil {
+					t.Fatal(err)
+				}
+				data, err := ixs[0].Data()
+				if err != nil {
+					t.Fatal(err)
+				}
+				return binary.LittleEndian.Uint64(data[16:])
+			}
+			p.Block0Fee = nil
+			p.BondingCurve.TaxExemptCreator = creator
+			base := build()
+			p.Block0Fee = fee
+			if build() >= base {
+				t.Fatalf("tax missing for %v buy=%v", v, buy)
+			}
+			p.BondingCurve.TaxExemptCreator = payer
+			if build() != base {
+				t.Fatal("creator not exempt")
+			}
+		}
 	}
 }

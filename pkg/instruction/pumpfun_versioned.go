@@ -21,7 +21,7 @@ func pumpFunVersionedBuy(p *PumpFunBuildBuyParams) ([]solana.Instruction, error)
 				return nil, fmt.Errorf("invalid PumpFun state, amount or slippage")
 			}
 			creator := pumpFunUsablePubkey(pumpFunEffectiveCreator(p.ProtocolParams))
-			output := calc.GetBuyTokenAmountFromSolAmount(c.VirtualTokenReserves, c.VirtualSolReserves, c.RealTokenReserves, creator, amount)
+			output := calc.GetBuyTokenAmountFromSolAmount(c.VirtualTokenReserves, c.VirtualSolReserves, c.RealTokenReserves, creator, amount, p.ProtocolParams.block0FeeBps(p.Payer))
 			if output >= c.RealTokenReserves {
 				return nil, fmt.Errorf("graduating V3 buy requires an explicit output limit")
 			}
@@ -113,12 +113,12 @@ func BuildPumpFunV3Instructions(payer, mint, settlement solana.PublicKey, amount
 		creator := pumpFunUsablePubkey(pumpFunEffectiveCreator(p))
 		var estimated uint64
 		if buy {
-			estimated = calc.GetBuyTokenAmountFromSolAmount(c.VirtualTokenReserves, c.VirtualSolReserves, c.RealTokenReserves, creator, amount)
+			estimated = calc.GetBuyTokenAmountFromSolAmount(c.VirtualTokenReserves, c.VirtualSolReserves, c.RealTokenReserves, creator, amount, p.block0FeeBps(payer))
 			if estimated >= c.RealTokenReserves {
 				return nil, fmt.Errorf("graduating V3 buy requires explicit minimum")
 			}
 		} else {
-			estimated = calc.GetSellSolAmountFromTokenAmount(c.VirtualTokenReserves, c.VirtualSolReserves, creator, amount)
+			estimated = calc.GetSellSolAmountFromTokenAmount(c.VirtualTokenReserves, c.VirtualSolReserves, creator, amount, p.block0FeeBps(payer))
 		}
 		value, err := calc.CalculateWithSlippageSell(estimated, slippage)
 		if err != nil {

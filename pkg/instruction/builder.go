@@ -338,6 +338,8 @@ func toPumpFunParams(p *params.PumpFunParams) *PumpFunParams {
 	if p.BondingCurve != nil {
 		bondingCurve = &BondingCurve{
 			Account:              p.BondingCurve.Account,
+			CreatedAtSlot:        p.BondingCurve.CreatedAtSlot,
+			TaxExemptCreator:     p.BondingCurve.TaxExemptCreator,
 			Complete:             p.BondingCurve.Complete,
 			VirtualTokenReserves: p.BondingCurve.VirtualTokenReserves,
 			VirtualSolReserves:   p.BondingCurve.VirtualSolReserves,
@@ -350,6 +352,7 @@ func toPumpFunParams(p *params.PumpFunParams) *PumpFunParams {
 	}
 	return &PumpFunParams{
 		BondingCurve: bondingCurve,
+		Block0Fee:    p.Block0Fee,
 		Version:      p.Version, QuoteTokenProgram: p.QuoteTokenProgram, MinimumOutputAmount: p.MinimumOutputAmount,
 		BaseTransferFeeBps: p.BaseTransferFeeBps, QuoteTransferFeeBps: p.QuoteTransferFeeBps, BuybackRecipient: p.BuybackRecipient,
 		CreatorVault:              p.CreatorVault,

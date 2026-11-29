@@ -40,26 +40,14 @@ func TestSwqosEndpointParityRustV4021(t *testing.T) {
 	if stelliumEndpoints[SwqosRegionSingapore] != "http://tyo1.flashrpc.com" {
 		t.Fatalf("unexpected Stellium Singapore endpoint: %s", stelliumEndpoints[SwqosRegionSingapore])
 	}
-	if solamiEndpoints[SwqosRegionSingapore] != "beam.solami.dev:11000" {
-		t.Fatalf("unexpected Solami Singapore endpoint: %s", solamiEndpoints[SwqosRegionSingapore])
-	}
 	if speedlandingEndpoints[SwqosRegionSingapore] != "sgp.speedlanding.trade:17778" {
 		t.Fatalf("unexpected Speedlanding Singapore endpoint: %s", speedlandingEndpoints[SwqosRegionSingapore])
-	}
-	if lunarLanderEndpoints[SwqosRegionFrankfurt] != "http://fra-1.prod.lunar-lander.hellomoon.io" {
-		t.Fatalf("unexpected LunarLander Frankfurt endpoint: %s", lunarLanderEndpoints[SwqosRegionFrankfurt])
-	}
-	if lunarLanderQuicEndpoints[SwqosRegionFrankfurt] != "fra-1.prod.lunar-lander.hellomoon.io:16888" {
-		t.Fatalf("unexpected LunarLander QUIC Frankfurt endpoint: %s", lunarLanderQuicEndpoints[SwqosRegionFrankfurt])
 	}
 	if glaiveEndpoints[SwqosRegionFrankfurt] != "http://fra.glaive.trade" {
 		t.Fatalf("unexpected Glaive Frankfurt endpoint: %s", glaiveEndpoints[SwqosRegionFrankfurt])
 	}
 	if glaiveQuicEndpoints[SwqosRegionFrankfurt] != "fra.glaive.trade:4000" {
 		t.Fatalf("unexpected Glaive QUIC Frankfurt endpoint: %s", glaiveQuicEndpoints[SwqosRegionFrankfurt])
-	}
-	if MinTipLunarLander != 0.001 {
-		t.Fatalf("unexpected LunarLander min tip: %f", MinTipLunarLander)
 	}
 	if MinTipGlaive != 0.0001 {
 		t.Fatalf("unexpected Glaive min tip: %f", MinTipGlaive)
@@ -85,54 +73,6 @@ func TestGlaiveBinaryURLAndAuthFrame(t *testing.T) {
 	want := [16]byte{0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x46, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff}
 	if [16]byte(frame[:16]) != want || frame[16] != 1 {
 		t.Fatalf("unexpected auth frame: %v", frame)
-	}
-}
-
-func TestLunarLanderAndGlaiveFactoryDefaultsToQuic(t *testing.T) {
-	factory := &ClientFactory{}
-	lunar, err := factory.CreateClient(soltradesdk.SwqosConfig{
-		Type:   SwqosTypeLunarLander,
-		Region: SwqosRegionFrankfurt,
-		APIKey: "test-key",
-	}, "https://rpc.example")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, ok := lunar.(*LunarLanderQuicClient); !ok {
-		t.Fatalf("expected LunarLanderQuicClient, got %T", lunar)
-	}
-	glaive, err := factory.CreateClient(soltradesdk.SwqosConfig{
-		Type:   SwqosTypeGlaive,
-		Region: SwqosRegionFrankfurt,
-		APIKey: "00112233-4455-4677-8899-aabbccddeeff",
-	}, "https://rpc.example")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, ok := glaive.(*GlaiveQuicClient); !ok {
-		t.Fatalf("expected GlaiveQuicClient, got %T", glaive)
-	}
-	httpTransport := soltradesdk.SwqosTransportHTTP
-	glaiveHTTP, err := factory.CreateClient(soltradesdk.SwqosConfig{
-		Type:      SwqosTypeGlaive,
-		Region:    SwqosRegionFrankfurt,
-		APIKey:    "00112233-4455-4677-8899-aabbccddeeff",
-		Transport: &httpTransport,
-	}, "https://rpc.example")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, ok := glaiveHTTP.(*GlaiveClient); !ok {
-		t.Fatalf("expected GlaiveClient, got %T", glaiveHTTP)
-	}
-	grpcTransport := soltradesdk.SwqosTransportGRPC
-	if _, err := factory.CreateClient(soltradesdk.SwqosConfig{
-		Type:      SwqosTypeGlaive,
-		Region:    SwqosRegionFrankfurt,
-		APIKey:    "00112233-4455-4677-8899-aabbccddeeff",
-		Transport: &grpcTransport,
-	}, "https://rpc.example"); err == nil {
-		t.Fatal("expected Glaive gRPC to fail")
 	}
 }
 
@@ -317,18 +257,6 @@ func TestExtendedProviderFactoryRejectsNonRustParityTypes(t *testing.T) {
 
 	if _, err := factory.CreateProvider(&SwqosConfigExtended{Type: SwqosType(999)}); err == nil {
 		t.Fatalf("expected unsupported provider error")
-	}
-}
-
-func TestFactoriesRejectRustBlacklistedNextBlock(t *testing.T) {
-	clientFactory := &ClientFactory{}
-	if _, err := clientFactory.CreateClient(soltradesdk.SwqosConfig{Type: SwqosTypeNextBlock}, "https://rpc.example"); err == nil {
-		t.Fatalf("expected NextBlock sender factory to reject blacklisted provider")
-	}
-
-	providerFactory := &SwqosProviderFactory{}
-	if _, err := providerFactory.CreateProvider(&SwqosConfigExtended{Type: SwqosTypeNextBlock}); err == nil {
-		t.Fatalf("expected NextBlock provider factory to reject blacklisted provider")
 	}
 }
 

@@ -95,7 +95,6 @@ go mod download
 | 方向 | 覆盖范围 |
 |------|----------|
 | DEX 协议 | PumpFun、PumpSwap、Bonk、Meteora DAMM v2、Raydium AMM v4、Raydium CPMM |
-| 提交通道 | 默认 Solana RPC，以及 Jito、ZeroSlot、Temporal、Bloxroute、FlashBlock、BlockRazor、Astralane、Stellium、Lightspeed、Soyas、Speedlanding、Helius、Solami；NextBlock 默认仍按 Rust 黑名单跳过 |
 | 交易流程 | `BuySimple` / `SellSimple`、旧版 buy/sell 参数、跟单交易、狙击交易、地址查找表、durable nonce、中间件、预构建交易执行 |
 | 运行环境 | Go 1.25+、后端服务、worker 和低延迟 Bot 基础设施 |
 
@@ -109,7 +108,7 @@ go mod download
 4. **Raydium CPMM 构建器**: 提供 Raydium CPMM fixed-input 和 fixed-output swap 的指令构建器和参数
 5. **Raydium AMM V4 构建器**: 提供 Raydium AMM V4 swap 的指令构建器和参数
 6. **Meteora DAMM V2 构建器**: 提供 Meteora DAMM V2 操作的指令构建器和参数
-7. **多种 MEV 保护**: 支持 Rust v5.0.2 SWQoS 集合，包括 Jito、ZeroSlot、Temporal、Bloxroute、FlashBlock、BlockRazor、Astralane、Stellium、Lightspeed、Soyas、Speedlanding、Helius、Solami、LunarLander、Glaive 和默认 RPC
+7. **多种 MEV 保护**: 支持 Rust v5.0.2 SWQoS 集合，包括 Jito、ZeroSlot、Temporal、Bloxroute、FlashBlock、BlockRazor、Astralane、Stellium、Lightspeed、Soyas、Speedlanding、Helius、Glaive 和默认 RPC
 8. **并发交易**: 所有已配置的 SWQoS 通道和默认 RPC 通道都会发出提交；首个成功只影响返回，较慢通道会继续提交
 9. **统一交易接口**: 使用统一的交易协议类型进行交易操作，并支持 Rust 对齐的 `BuySimple` / `SellSimple` intent 参数
 10. **中间件系统**: 在低层指令/执行器路径支持自定义指令中间件
@@ -406,6 +405,24 @@ pkg/
 回放和构建无 RPC；样本为不同时间的历史捕获，测试资金为本地合成余额，不代表生产延迟。
 
 <a id="文档导航"></a>
+
+## Pump block0 费用与收款地址
+
+同步了 Pump/PumpSwap 2026-11-25 起使用的 8 个常规手续费收款地址；从历史事件传入的旧地址会映射到新地址。Mayhem 和 buyback 地址不变。Lunar Lander、Solami、Nextblock 的服务类型、客户端与配置入口已移除，已有配置请改用仍受支持的服务。
+
+Pump 内盘 V1/V2/V3 的自动买卖报价支持 `PumpBlock0Fee`。使用最新 Global 的费率、预计执行 slot，以及完整曲线的创建 slot 和不可变免税创建者；不能用可编辑的 `creator` 代替。上下文缺省时保留 block0 为零的旧行为，显式输入预算和最小输出仍由调用者负责。当前官方公告费率为零，不代表将来永远为零。PumpSwap 不收取此费用。
+
+```go
+// common: github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common
+// globalAccountData, slot and params come from your subscription/cache.
+fee, err := common.DecodePumpBlock0Fee(globalAccountData, slot)
+if err != nil { return err }
+params.Block0Fee = fee
+// params.BondingCurve must include CreatedAtSlot and TaxExemptCreator.
+```
+
+从账户订阅更新上下文，不在解析/交易热路径上查询 RPC。为避免低估费用，尚未观察到创建 slot 之后的 slot 时保守计费；仅不可变创建者豁免。缓存报价使用缓存 Global 和调用者的 `CacheReadContext`；直接调用缓存报价时应传 payer。官方多跳遇到需纳税的内盘币时，该币必须位于收取费用的一跳，否则链上可能返回 6113；SDK 不猜测或重排路由。
+
 
 ## 文档导航
 

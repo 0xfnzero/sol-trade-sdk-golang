@@ -27,7 +27,7 @@ var (
 	PUMPSWAP_PROGRAM                = solana.MustPublicKeyFromBase58("pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA")
 	PUMP_PROGRAM_ID                 = solana.MustPublicKeyFromBase58("6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P")
 	FEE_PROGRAM                     = solana.MustPublicKeyFromBase58("pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ")
-	FEE_RECIPIENT                   = solana.MustPublicKeyFromBase58("62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV")
+	FEE_RECIPIENT                   = solana.MustPublicKeyFromBase58("2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp")
 	PUMPSWAP_GLOBAL_ACCOUNT         = solana.MustPublicKeyFromBase58("ADyA8hdefvWN2dbGGWFotbzWxrAvLW83WG6QCVXvJKqw")
 	PUMPSWAP_EVENT_AUTHORITY        = solana.MustPublicKeyFromBase58("GS4CU59F31iL7aR2Q8zVS8DRrcRnXX1yjQ66TqNVQnaR")
 	GLOBAL_VOLUME_ACCUMULATOR       = solana.MustPublicKeyFromBase58("C2aFPdENg4A2HQsmrd5rTw5TaYBX5Ku887cWjbFKtZpw")
@@ -427,7 +427,7 @@ func BuildBuyInstructions(params *BuildBuyParams) ([]solana.Instruction, error) 
 	// Determine fee recipient
 	var feeRecipient solana.PublicKey
 	if pp.ProtocolFeeRecipientOverride != nil {
-		feeRecipient = *pp.ProtocolFeeRecipientOverride
+		feeRecipient = constants.RotatePumpFeeRecipient(*pp.ProtocolFeeRecipientOverride)
 	} else if pp.IsMayhemMode {
 		feeRecipient = GetMayhemFeeRecipientRandom()
 	} else {
@@ -650,7 +650,7 @@ func BuildSellInstructions(params *BuildSellParams) ([]solana.Instruction, error
 	// Determine fee recipient
 	var feeRecipient solana.PublicKey
 	if pp.ProtocolFeeRecipientOverride != nil {
-		feeRecipient = *pp.ProtocolFeeRecipientOverride
+		feeRecipient = constants.RotatePumpFeeRecipient(*pp.ProtocolFeeRecipientOverride)
 	} else if pp.IsMayhemMode {
 		feeRecipient = GetMayhemFeeRecipientRandom()
 	} else {

@@ -3,7 +3,6 @@ package soltradesdk_test
 import (
 	"context"
 	"errors"
-	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -12,7 +11,6 @@ import (
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/cache"
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common"
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/pool"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/swqos"
 	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/utils"
 	"github.com/gagliardetto/solana-go"
 )
@@ -376,17 +374,7 @@ func TestTradeConfigAddsDefaultRPCWhenNoSwqosConfigured(t *testing.T) {
 	}
 }
 
-func TestTradeConfigFiltersNextBlockBlacklist(t *testing.T) {
-	config := soltradesdk.NewTradeConfig("https://x", []soltradesdk.SwqosConfig{
-		{Type: soltradesdk.SwqosTypeNextBlock, Region: soltradesdk.SwqosRegionFrankfurt, APIKey: "token"},
-	})
-	if len(config.SwqosConfigs) != 1 {
-		t.Fatalf("expected only fallback default route, got %d", len(config.SwqosConfigs))
-	}
-	if config.SwqosConfigs[0].Type != soltradesdk.SwqosTypeDefault {
-		t.Fatalf("expected NextBlock to be filtered and Default to remain")
-	}
-}
+
 
 func TestTradeConfigRustParityDefaults(t *testing.T) {
 	config := soltradesdk.NewTradeConfig("https://x", nil)
@@ -687,37 +675,7 @@ func TestSimpleSellParamsToTradeSellParams(t *testing.T) {
 	}
 }
 
-func TestSolamiSwqosFactory(t *testing.T) {
-	var hasSolami bool
-	for _, typ := range swqos.GetAllSwqosTypes() {
-		if typ == soltradesdk.SwqosTypeSolami {
-			hasSolami = true
-			break
-		}
-	}
-	if !hasSolami {
-		t.Fatalf("expected Solami in SWQOS type list")
-	}
 
-	client, err := (&swqos.ClientFactory{}).CreateClient(
-		soltradesdk.SwqosConfig{Type: soltradesdk.SwqosTypeSolami, Region: soltradesdk.SwqosRegionTokyo},
-		"https://rpc.example",
-	)
-	if err != nil {
-		t.Fatalf("create Solami client: %v", err)
-	}
-	if client.GetSwqosType() != soltradesdk.SwqosTypeSolami {
-		t.Fatalf("expected Solami client type, got %v", client.GetSwqosType())
-	}
-	if client.MinTipSol() != swqos.MinTipSolami {
-		t.Fatalf("expected min tip %f, got %f", swqos.MinTipSolami, client.MinTipSol())
-	}
-
-	_, err = client.SendTransaction(context.Background(), soltradesdk.TradeTypeBuy, append([]byte{1}, make([]byte, 64)...), false)
-	if err == nil || !strings.Contains(err.Error(), "Solami api_token is required") {
-		t.Fatalf("expected Solami api_token error, got %v", err)
-	}
-}
 
 // ===== Utility Tests =====
 

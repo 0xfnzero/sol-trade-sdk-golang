@@ -39,7 +39,6 @@ const (
 	TradeTypeSell = soltradesdk.TradeTypeSell
 
 	SwqosTypeJito         = soltradesdk.SwqosTypeJito
-	SwqosTypeNextBlock    = soltradesdk.SwqosTypeNextBlock
 	SwqosTypeZeroSlot     = soltradesdk.SwqosTypeZeroSlot
 	SwqosTypeTemporal     = soltradesdk.SwqosTypeTemporal
 	SwqosTypeBloxroute    = soltradesdk.SwqosTypeBloxroute
@@ -52,8 +51,6 @@ const (
 	SwqosTypeSoyas        = soltradesdk.SwqosTypeSoyas
 	SwqosTypeSpeedlanding = soltradesdk.SwqosTypeSpeedlanding
 	SwqosTypeHelius       = soltradesdk.SwqosTypeHelius
-	SwqosTypeSolami       = soltradesdk.SwqosTypeSolami
-	SwqosTypeLunarLander  = soltradesdk.SwqosTypeLunarLander
 	SwqosTypeGlaive       = soltradesdk.SwqosTypeGlaive
 	SwqosTypeDefault      = soltradesdk.SwqosTypeDefault
 

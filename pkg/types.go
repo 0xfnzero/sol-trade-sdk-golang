@@ -93,7 +93,6 @@ type SwqosType int
 
 const (
 	SwqosTypeJito SwqosType = iota
-	SwqosTypeNextBlock
 	SwqosTypeZeroSlot
 	SwqosTypeTemporal
 	SwqosTypeBloxroute
@@ -106,8 +105,6 @@ const (
 	SwqosTypeSoyas
 	SwqosTypeSpeedlanding
 	SwqosTypeHelius
-	SwqosTypeSolami
-	SwqosTypeLunarLander
 	SwqosTypeGlaive
 	SwqosTypeDefault
 )
@@ -132,7 +129,7 @@ type SwqosConfig struct {
 
 // IsSwqosTypeBlacklisted matches Rust v5.0.2 SWQOS_BLACKLIST.
 func IsSwqosTypeBlacklisted(swqosType SwqosType) bool {
-	return swqosType == SwqosTypeNextBlock
+	return false
 }
 
 // SwqosClient is the shared SWQOS sender contract used by trading executors.

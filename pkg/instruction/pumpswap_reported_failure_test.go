@@ -149,7 +149,7 @@ func TestPumpSwapReportedFailureCurrentRecipientsAndExport(t *testing.T) {
 		}
 		for _, ix := range []solana.Instruction{buy[0], sell[0]} {
 			keys := ix.Accounts()
-			if keys[9].PublicKey != *p.ProtocolFeeRecipientOverride || keys[len(keys)-2].PublicKey != *p.ProtocolExtraFeeRecipientOverride {
+			if keys[9].PublicKey != constants.RotatePumpFeeRecipient(*p.ProtocolFeeRecipientOverride) || keys[len(keys)-2].PublicKey != *p.ProtocolExtraFeeRecipientOverride {
 				t.Fatal("lost explicit current fee recipient")
 			}
 		}

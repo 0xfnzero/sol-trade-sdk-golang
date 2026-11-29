@@ -50,7 +50,6 @@ type TradeType = soltradesdk.TradeType
 
 const (
 	SwqosTypeJito         = soltradesdk.SwqosTypeJito
-	SwqosTypeNextBlock    = soltradesdk.SwqosTypeNextBlock
 	SwqosTypeZeroSlot     = soltradesdk.SwqosTypeZeroSlot
 	SwqosTypeTemporal     = soltradesdk.SwqosTypeTemporal
 	SwqosTypeBloxroute    = soltradesdk.SwqosTypeBloxroute
@@ -63,8 +62,6 @@ const (
 	SwqosTypeSoyas        = soltradesdk.SwqosTypeSoyas
 	SwqosTypeSpeedlanding = soltradesdk.SwqosTypeSpeedlanding
 	SwqosTypeHelius       = soltradesdk.SwqosTypeHelius
-	SwqosTypeSolami       = soltradesdk.SwqosTypeSolami
-	SwqosTypeLunarLander  = soltradesdk.SwqosTypeLunarLander
 	SwqosTypeGlaive       = soltradesdk.SwqosTypeGlaive
 	SwqosTypeDefault      = soltradesdk.SwqosTypeDefault
 
@@ -88,7 +85,6 @@ const (
 // Minimum tips in SOL for each provider
 const (
 	MinTipJito         = 0.00001
-	MinTipNextBlock    = 0.001
 	MinTipZeroSlot     = 0.0001
 	MinTipTemporal     = 0.0001
 	MinTipBloxroute    = 0.0001
@@ -101,8 +97,6 @@ const (
 	MinTipSoyas        = 0.001
 	MinTipSpeedlanding = 0.001
 	MinTipHelius       = 0.000005 // SWQOS-only mode
-	MinTipSolami       = 0.0001
-	MinTipLunarLander  = 0.001
 	MinTipGlaive       = 0.0001
 	MinTipDefault      = 0.00001
 )
@@ -118,17 +112,6 @@ var jitoTipAccounts = []string{
 	"ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
 	"DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL",
 	"3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT",
-}
-
-var nextBlockTipAccounts = []string{
-	"NextbLoCkVtMGcV47JzewQdvBpLqT9TxQFozQkN98pE",
-	"NexTbLoCkWykbLuB1NkjXgFWkX9oAtcoagQegygXXA2",
-	"NeXTBLoCKs9F1y5PJS9CKrFNNLU1keHW71rfh7KgA1X",
-	"NexTBLockJYZ7QD7p2byrUa6df8ndV2WSd8GkbWqfbb",
-	"neXtBLock1LeC67jYd1QdAa32kbVeubsfPNTJC1V5At",
-	"nEXTBLockYgngeRmRrjDV31mGSekVPqZoMGhQEZtPVG",
-	"NEXTbLoCkB51HpLBLojQfpyVAMorm3zzKg7w9NFdqid",
-	"nextBLoCkPMgmG8ZgJtABeScP35qLa2AMCNKntAP7Xc",
 }
 
 var zeroSlotTipAccounts = []string{
@@ -262,32 +245,6 @@ var speedlandingTipAccounts = []string{
 	"speede8xCcUq2Tiv1efXeTuE3k9TDNq8TnGKaKSc6J4",
 }
 
-var solamiTipAccounts = []string{
-	"15qWd4huAkoxvhDsHMfpUn27TW1YBYMMJJ2jkAkbeam",
-	"9XuGciSwr5wb7dLTQm91JhuBTvj3GG8WjuRDc3obeam",
-	"kiQioJNyFG7pU36ELLsRKXkeT48kFbk3b6rSgrWbeam",
-	"kjmVhW1UzJrW2sU5bY5NtZ79jpvjSStsj37Pzmabeam",
-	"kREnjPWFpt4AHeY5pijPmyXaCrMnbatUQJo7d3Xbeam",
-	"praRZG6N6MdbsT4EFpKgZJWReZGXQhAMFcH68oCbeam",
-	"SqoKQKU5uwBxovq3R7yEBxFwptc4z7vwoghU3M9beam",
-	"sV72TY66T1RfmDSeHPPbwX6wwJ3bBv5hd4ehJ8tbeam",
-	"swf8MyEeLo7gtRUo27UuJj6naCASUrypU7dbteSbeam",
-	"uiuaQsxA47JybQAVN4FTfYuoEDkMiXV1r591Aewbeam",
-}
-
-var lunarLanderTipAccounts = []string{
-	"moon17L6BgxXRX5uHKudAmqVF96xia9h8ygcmG2sL3F",
-	"moon26Sek222Md7ZydcAGxoKG832DK36CkLrS3PQY4c",
-	"moon7fwyajcVstMoBnVy7UBcTx87SBtNoGGAaH2Cb8V",
-	"moonBtH9HvLHjLqi9ivyrMVKgFUsSfrz9BwQ9khhn1u",
-	"moonCJg8476LNFLptX1qrK8PdRsA1HD1R6XWyu9MB93",
-	"moonF2sz7qwAtdETnrgxNbjonnhGGjd6r4W4UC9284s",
-	"moonKfftMiGSak3cezvhEqvkPSzwrmQxQHXuspC96yj",
-	"moonQBUKBpkifLcTd78bfxxt4PYLwmJ5admLW6cBBs8",
-	"moonXwpKwoVkMegt5Bc776cSW793X1irL5hHV1vJ3JA",
-	"moonZ6u9E2fgk6eWd82621eLPHt9zuJuYECXAYjMY1C",
-}
-
 var glaiveTipAccounts = []string{
 	"GLaiv4GMRYQmthatDS98uQT4HoucgxWT8NeJz6oSwxeU",
 	"GLaivL5uPrDpvd1wTtvat38KGqb5WLhEdqQfnmNd3oNr",
@@ -323,19 +280,6 @@ var jitoEndpoints = map[SwqosRegion]string{
 	SwqosRegionLondon:     "https://london.mainnet.block-engine.jito.wtf",
 	SwqosRegionLosAngeles: "https://slc.mainnet.block-engine.jito.wtf",
 	SwqosRegionDefault:    "https://mainnet.block-engine.jito.wtf",
-}
-
-var nextBlockEndpoints = map[SwqosRegion]string{
-	SwqosRegionNewYork:    "http://ny.nextblock.io",
-	SwqosRegionFrankfurt:  "http://fra.nextblock.io",
-	SwqosRegionAmsterdam:  "http://ams.nextblock.io",
-	SwqosRegionDublin:     "http://dublin.nextblock.io",
-	SwqosRegionSLC:        "http://slc.nextblock.io",
-	SwqosRegionTokyo:      "http://tokyo.nextblock.io",
-	SwqosRegionSingapore:  "http://sgp.nextblock.io",
-	SwqosRegionLondon:     "http://london.nextblock.io",
-	SwqosRegionLosAngeles: "http://slc.nextblock.io",
-	SwqosRegionDefault:    "http://fra.nextblock.io",
 }
 
 var zeroSlotEndpoints = map[SwqosRegion]string{
@@ -492,45 +436,6 @@ var speedlandingEndpoints = map[SwqosRegion]string{
 	SwqosRegionLondon:     "lon.speedlanding.trade:17778",
 	SwqosRegionLosAngeles: "ny.speedlanding.trade:17778",
 	SwqosRegionDefault:    "fra.speedlanding.trade:17778",
-}
-
-var solamiEndpoints = map[SwqosRegion]string{
-	SwqosRegionNewYork:    "beam.solami.dev:11000",
-	SwqosRegionFrankfurt:  "beam.solami.dev:11000",
-	SwqosRegionAmsterdam:  "beam.solami.dev:11000",
-	SwqosRegionDublin:     "beam.solami.dev:11000",
-	SwqosRegionSLC:        "beam.solami.dev:11000",
-	SwqosRegionTokyo:      "beam.solami.dev:11000",
-	SwqosRegionSingapore:  "beam.solami.dev:11000",
-	SwqosRegionLondon:     "beam.solami.dev:11000",
-	SwqosRegionLosAngeles: "beam.solami.dev:11000",
-	SwqosRegionDefault:    "beam.solami.dev:11000",
-}
-
-var lunarLanderEndpoints = map[SwqosRegion]string{
-	SwqosRegionNewYork:    "http://nyc-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionFrankfurt:  "http://fra-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionAmsterdam:  "http://ams-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionDublin:     "http://ams-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionSLC:        "http://ash-2.prod.lunar-lander.hellomoon.io",
-	SwqosRegionTokyo:      "http://tyo-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionSingapore:  "http://tyo-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionLondon:     "http://fra-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionLosAngeles: "http://nyc-1.prod.lunar-lander.hellomoon.io",
-	SwqosRegionDefault:    "http://nyc-1.prod.lunar-lander.hellomoon.io",
-}
-
-var lunarLanderQuicEndpoints = map[SwqosRegion]string{
-	SwqosRegionNewYork:    "nyc-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionFrankfurt:  "fra-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionAmsterdam:  "ams-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionDublin:     "ams-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionSLC:        "ash-2.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionTokyo:      "tyo-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionSingapore:  "tyo-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionLondon:     "fra-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionLosAngeles: "nyc-1.prod.lunar-lander.hellomoon.io:16888",
-	SwqosRegionDefault:    "nyc-1.prod.lunar-lander.hellomoon.io:16888",
 }
 
 var glaiveEndpoints = map[SwqosRegion]string{
@@ -849,79 +754,6 @@ func (c *JitoClient) SendTransactions(ctx context.Context, tradeType TradeType, 
 func (c *JitoClient) GetTipAccount() string   { return randomTipAccount(jitoTipAccounts) }
 func (c *JitoClient) GetSwqosType() SwqosType { return SwqosTypeJito }
 func (c *JitoClient) MinTipSol() float64      { return MinTipJito }
-
-// ===== NextBlock Client =====
-
-// NextBlockClient represents a NextBlock SWQOS client
-type NextBlockClient struct {
-	endpoint  string
-	authToken string
-}
-
-// NewNextBlockClientHTTP creates a new NextBlock client
-func NewNextBlockClientHTTP(endpoint, authToken string) *NextBlockClient {
-	return &NextBlockClient{endpoint: endpoint, authToken: authToken}
-}
-
-func (c *NextBlockClient) SendTransaction(ctx context.Context, tradeType TradeType, transaction []byte, waitConfirmation bool) (solana.Signature, error) {
-	encoded := base64.StdEncoding.EncodeToString(transaction)
-
-	payload := map[string]interface{}{
-		"transaction":            map[string]interface{}{"content": encoded},
-		"frontRunningProtection": false,
-	}
-
-	jsonData, _ := json.Marshal(payload)
-	url := c.endpoint + "/api/v2/submit"
-
-	req, err := http.NewRequestWithContext(ctx, "POST", url, strings.NewReader(string(jsonData)))
-	if err != nil {
-		return solana.Signature{}, err
-	}
-	req.Header.Set("Content-Type", "application/json")
-	if c.authToken != "" {
-		req.Header.Set("Authorization", c.authToken)
-	}
-
-	resp, err := getHTTPClient().Do(req)
-	if err != nil {
-		return solana.Signature{}, err
-	}
-	defer resp.Body.Close()
-
-	body, _ := io.ReadAll(resp.Body)
-	if err := checkHTTPStatus(resp, body); err != nil {
-		return solana.Signature{}, err
-	}
-
-	var result struct {
-		Signature string `json:"signature"`
-		Error     string `json:"error"`
-	}
-	if err := json.Unmarshal(body, &result); err != nil {
-		return solana.Signature{}, err
-	}
-	if result.Error != "" {
-		return solana.Signature{}, &TradeError{Code: 500, Message: result.Error}
-	}
-	return signatureFromRequiredBase58(result.Signature)
-}
-
-func (c *NextBlockClient) SendTransactions(ctx context.Context, tradeType TradeType, transactions [][]byte, waitConfirmation bool) ([]solana.Signature, error) {
-	sigs := make([]solana.Signature, 0, len(transactions))
-	for _, tx := range transactions {
-		sig, err := c.SendTransaction(ctx, tradeType, tx, waitConfirmation)
-		if err != nil {
-			return sigs, err
-		}
-		sigs = append(sigs, sig)
-	}
-	return sigs, nil
-}
-
-func (c *NextBlockClient) GetTipAccount() string   { return randomTipAccount(nextBlockTipAccounts) }
-func (c *NextBlockClient) GetSwqosType() SwqosType { return SwqosTypeNextBlock }
-func (c *NextBlockClient) MinTipSol() float64      { return MinTipNextBlock }
 
 // ===== ZeroSlot Client =====
 
@@ -1731,21 +1563,6 @@ func newSolanaTPUTLSConfig(serverName string) (*tls.Config, error) {
 	return newSolanaTPUTLSConfigFromKey(serverName, pub, priv)
 }
 
-func newSolanaTPUTLSConfigFromSolanaPrivateKey(serverName, apiKey string) (*tls.Config, error) {
-	if strings.TrimSpace(apiKey) == "" {
-		return nil, fmt.Errorf("Solami api_token is required and must be a base58-encoded Solana keypair")
-	}
-	privateKey, err := solana.PrivateKeyFromBase58(strings.TrimSpace(apiKey))
-	if err != nil {
-		return nil, fmt.Errorf("Solami api_token base58 decode failed: %w", err)
-	}
-	if len(privateKey) != ed25519.PrivateKeySize {
-		return nil, fmt.Errorf("Solami api_token must decode to %d bytes, got %d", ed25519.PrivateKeySize, len(privateKey))
-	}
-	pub := ed25519.PrivateKey(privateKey).Public().(ed25519.PublicKey)
-	return newSolanaTPUTLSConfigFromKey(serverName, pub, ed25519.PrivateKey(privateKey))
-}
-
 func newSolanaTPUTLSConfigFromKey(serverName string, pub ed25519.PublicKey, priv ed25519.PrivateKey) (*tls.Config, error) {
 	serial, err := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 62))
 	if err != nil {
@@ -2250,52 +2067,6 @@ func (c *SpeedlandingClient) GetTipAccount() string   { return randomTipAccount(
 func (c *SpeedlandingClient) GetSwqosType() SwqosType { return SwqosTypeSpeedlanding }
 func (c *SpeedlandingClient) MinTipSol() float64      { return MinTipSpeedlanding }
 
-// ===== Solami Client =====
-
-// SolamiClient submits transactions via QUIC (Solana TPU ALPN "solana-tpu").
-// Rust v5.0.2 uses endpoint beam.solami.dev:11000 and SNI "solami-beam".
-type SolamiClient struct {
-	endpoint   string
-	serverName string
-	apiKey     string
-}
-
-// NewSolamiClient creates a new Solami QUIC client.
-func NewSolamiClient(endpoint, apiKey string) *SolamiClient {
-	return &SolamiClient{endpoint: endpoint, serverName: "solami-beam", apiKey: apiKey}
-}
-
-func (c *SolamiClient) SendTransaction(ctx context.Context, tradeType TradeType, transaction []byte, waitConfirmation bool) (solana.Signature, error) {
-	tlsCfg, err := newSolanaTPUTLSConfigFromSolanaPrivateKey(c.serverName, c.apiKey)
-	if err != nil {
-		return solana.Signature{}, &TradeError{Code: 400, Message: err.Error()}
-	}
-	if err := sendViaQUICWithTLS(ctx, c.endpoint, tlsCfg, transaction); err != nil {
-		return solana.Signature{}, &TradeError{Code: 500, Message: fmt.Sprintf("Solami QUIC: %v", err)}
-	}
-	signature, err := signatureFromSerializedTransaction(transaction)
-	if err != nil {
-		return solana.Signature{}, &TradeError{Code: 400, Message: err.Error()}
-	}
-	return signature, nil
-}
-
-func (c *SolamiClient) SendTransactions(ctx context.Context, tradeType TradeType, transactions [][]byte, waitConfirmation bool) ([]solana.Signature, error) {
-	sigs := make([]solana.Signature, 0, len(transactions))
-	for _, tx := range transactions {
-		sig, err := c.SendTransaction(ctx, tradeType, tx, waitConfirmation)
-		if err != nil {
-			return sigs, err
-		}
-		sigs = append(sigs, sig)
-	}
-	return sigs, nil
-}
-
-func (c *SolamiClient) GetTipAccount() string   { return randomTipAccount(solamiTipAccounts) }
-func (c *SolamiClient) GetSwqosType() SwqosType { return SwqosTypeSolami }
-func (c *SolamiClient) MinTipSol() float64      { return MinTipSolami }
-
 // ===== Helius Client =====
 
 // HeliusClient represents a Helius SWQOS client
@@ -2439,191 +2210,7 @@ func (c *DefaultClient) GetTipAccount() string   { return "" }
 func (c *DefaultClient) GetSwqosType() SwqosType { return SwqosTypeDefault }
 func (c *DefaultClient) MinTipSol() float64      { return MinTipDefault }
 
-// ===== LunarLander Client =====
-
-// LunarLanderClient submits binary txs via HTTP POST /send-bin or QUIC (port 16888).
 // Rust defaults to QUIC when transport is unset.
-type LunarLanderClient struct {
-	endpoint  string
-	authToken string
-}
-
-func NewLunarLanderClient(endpoint, authToken string) *LunarLanderClient {
-	return &LunarLanderClient{endpoint: strings.TrimRight(endpoint, "/"), authToken: authToken}
-}
-
-func (c *LunarLanderClient) SendTransaction(ctx context.Context, tradeType TradeType, transaction []byte, waitConfirmation bool) (solana.Signature, error) {
-	url := c.endpoint + "/send-bin"
-	req, err := http.NewRequestWithContext(ctx, "POST", url, bytes.NewReader(transaction))
-	if err != nil {
-		return solana.Signature{}, err
-	}
-	req.Header.Set("Content-Type", "application/octet-stream")
-	req.Header.Set("x-api-key", c.authToken)
-	resp, err := getHTTPClient().Do(req)
-	if err != nil {
-		return solana.Signature{}, err
-	}
-	defer resp.Body.Close()
-	body, _ := io.ReadAll(resp.Body)
-	if err := checkHTTPStatus(resp, body); err != nil {
-		return solana.Signature{}, err
-	}
-	signature, err := signatureFromSerializedTransaction(transaction)
-	if err != nil {
-		return solana.Signature{}, &TradeError{Code: 400, Message: err.Error()}
-	}
-	return signature, nil
-}
-
-func (c *LunarLanderClient) SendTransactions(ctx context.Context, tradeType TradeType, transactions [][]byte, waitConfirmation bool) ([]solana.Signature, error) {
-	sigs := make([]solana.Signature, 0, len(transactions))
-	for _, tx := range transactions {
-		sig, err := c.SendTransaction(ctx, tradeType, tx, waitConfirmation)
-		if err != nil {
-			return sigs, err
-		}
-		sigs = append(sigs, sig)
-	}
-	return sigs, nil
-}
-
-func (c *LunarLanderClient) GetTipAccount() string   { return randomTipAccount(lunarLanderTipAccounts) }
-func (c *LunarLanderClient) GetSwqosType() SwqosType { return SwqosTypeLunarLander }
-func (c *LunarLanderClient) MinTipSol() float64      { return MinTipLunarLander }
-
-func newLunarLanderQuicTLSConfig(apiKey string) (*tls.Config, error) {
-	priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	if err != nil {
-		return nil, fmt.Errorf("generate ecdsa key: %w", err)
-	}
-	serial, err := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 62))
-	if err != nil {
-		return nil, fmt.Errorf("generate serial: %w", err)
-	}
-	tmpl := &x509.Certificate{
-		Version:            3,
-		SerialNumber:       serial,
-		Subject:            pkix.Name{CommonName: apiKey},
-		Issuer:             pkix.Name{CommonName: apiKey},
-		SignatureAlgorithm: x509.ECDSAWithSHA256,
-		NotBefore:          time.Now().Add(-time.Hour),
-		NotAfter:           time.Now().Add(365 * 24 * time.Hour),
-		KeyUsage:           x509.KeyUsageDigitalSignature,
-	}
-	derBytes, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &priv.PublicKey, priv)
-	if err != nil {
-		return nil, fmt.Errorf("create certificate: %w", err)
-	}
-	privBytes, err := x509.MarshalPKCS8PrivateKey(priv)
-	if err != nil {
-		return nil, fmt.Errorf("marshal private key: %w", err)
-	}
-	certPEM := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: derBytes})
-	keyPEM := pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: privBytes})
-	cert, err := tls.X509KeyPair(certPEM, keyPEM)
-	if err != nil {
-		return nil, fmt.Errorf("X509KeyPair: %w", err)
-	}
-	return &tls.Config{
-		InsecureSkipVerify: true, //nolint:gosec // LunarLander uses client-cert CN auth; matches Rust SDK.
-		NextProtos:         []string{"lunar-lander-tpu"},
-		Certificates:       []tls.Certificate{cert},
-		MinVersion:         tls.VersionTLS13,
-	}, nil
-}
-
-type LunarLanderQuicClient struct {
-	endpoint string
-	apiKey   string
-	mev      bool
-	mu       sync.Mutex
-	conn     *quic.Conn
-	tlsCfg   *tls.Config
-	tlsErr   error
-	tlsOnce  sync.Once
-}
-
-func NewLunarLanderQuicClient(endpoint, apiKey string, mevProtection bool) *LunarLanderQuicClient {
-	return &LunarLanderQuicClient{endpoint: endpoint, apiKey: apiKey, mev: mevProtection}
-}
-
-func (c *LunarLanderQuicClient) connectLocked(ctx context.Context) error {
-	if c.conn != nil && c.conn.Context().Err() == nil {
-		return nil
-	}
-	c.tlsOnce.Do(func() {
-		c.tlsCfg, c.tlsErr = newLunarLanderQuicTLSConfig(c.apiKey)
-	})
-	if c.tlsErr != nil {
-		return c.tlsErr
-	}
-	conn, err := quic.DialAddr(ctx, c.endpoint, c.tlsCfg.Clone(), &quic.Config{
-		MaxIdleTimeout:  30 * time.Second,
-		KeepAlivePeriod: 10 * time.Second,
-	})
-	if err != nil {
-		return fmt.Errorf("LunarLander QUIC dial %s: %w", c.endpoint, err)
-	}
-	c.conn = conn
-	return nil
-}
-
-func (c *LunarLanderQuicClient) sendLocked(ctx context.Context, transaction []byte) error {
-	if err := c.connectLocked(ctx); err != nil {
-		return err
-	}
-	stream, err := c.conn.OpenUniStreamSync(ctx)
-	if err == nil {
-		_, err = stream.Write(transaction)
-	}
-	if err == nil {
-		err = stream.Close()
-	}
-	if err != nil {
-		_ = c.conn.CloseWithError(0, "reconnect")
-		c.conn = nil
-	}
-	return err
-}
-
-func (c *LunarLanderQuicClient) SendTransaction(ctx context.Context, tradeType TradeType, transaction []byte, waitConfirmation bool) (solana.Signature, error) {
-	if len(transaction) > 1232 {
-		return solana.Signature{}, &TradeError{Code: 400, Message: fmt.Sprintf("LunarLander QUIC transaction too large: %d > 1232", len(transaction))}
-	}
-	c.mu.Lock()
-	err := c.sendLocked(ctx, transaction)
-	if err != nil {
-		err = c.sendLocked(ctx, transaction)
-	}
-	c.mu.Unlock()
-	if err != nil {
-		return solana.Signature{}, &TradeError{Code: 503, Message: fmt.Sprintf("LunarLander QUIC send failed: %v", err)}
-	}
-	signature, err := signatureFromSerializedTransaction(transaction)
-	if err != nil {
-		return solana.Signature{}, &TradeError{Code: 400, Message: err.Error()}
-	}
-	return signature, nil
-}
-
-func (c *LunarLanderQuicClient) SendTransactions(ctx context.Context, tradeType TradeType, transactions [][]byte, waitConfirmation bool) ([]solana.Signature, error) {
-	sigs := make([]solana.Signature, 0, len(transactions))
-	for _, tx := range transactions {
-		sig, err := c.SendTransaction(ctx, tradeType, tx, waitConfirmation)
-		if err != nil {
-			return sigs, err
-		}
-		sigs = append(sigs, sig)
-	}
-	return sigs, nil
-}
-
-func (c *LunarLanderQuicClient) GetTipAccount() string {
-	return randomTipAccount(lunarLanderTipAccounts)
-}
-func (c *LunarLanderQuicClient) GetSwqosType() SwqosType { return SwqosTypeLunarLander }
-func (c *LunarLanderQuicClient) MinTipSol() float64      { return MinTipLunarLander }
 
 // ===== Glaive Client =====
 
@@ -2879,11 +2466,10 @@ func (c *GlaiveQuicClient) MinTipSol() float64      { return MinTipGlaive }
 // GetAllSwqosTypes returns all SWQOS types
 func GetAllSwqosTypes() []SwqosType {
 	return []SwqosType{
-		SwqosTypeJito, SwqosTypeNextBlock, SwqosTypeZeroSlot, SwqosTypeTemporal,
+		SwqosTypeJito, SwqosTypeZeroSlot, SwqosTypeTemporal,
 		SwqosTypeBloxroute, SwqosTypeNode1, SwqosTypeFlashBlock, SwqosTypeBlockRazor,
 		SwqosTypeAstralane, SwqosTypeStellium, SwqosTypeLightspeed, SwqosTypeSoyas,
-		SwqosTypeSpeedlanding, SwqosTypeHelius, SwqosTypeSolami, SwqosTypeLunarLander,
-		SwqosTypeGlaive, SwqosTypeDefault,
+		SwqosTypeSpeedlanding, SwqosTypeHelius, SwqosTypeGlaive, SwqosTypeDefault,
 	}
 }
 
@@ -2907,16 +2493,6 @@ func (f *ClientFactory) CreateClient(config soltradesdk.SwqosConfig, rpcURL stri
 			endpoint = config.CustomURL
 		}
 		return NewJitoClient(endpoint, config.APIKey), nil
-
-	case SwqosTypeNextBlock:
-		endpoint, ok := nextBlockEndpoints[config.Region]
-		if !ok {
-			endpoint = nextBlockEndpoints[SwqosRegionDefault]
-		}
-		if config.CustomURL != "" {
-			endpoint = config.CustomURL
-		}
-		return NewNextBlockClientHTTP(endpoint, config.APIKey), nil
 
 	case SwqosTypeZeroSlot:
 		endpoint, ok := zeroSlotEndpoints[config.Region]
@@ -3106,42 +2682,6 @@ func (f *ClientFactory) CreateClient(config soltradesdk.SwqosConfig, rpcURL stri
 			endpoint = config.CustomURL
 		}
 		return NewSpeedlandingClient(endpoint, config.APIKey), nil
-
-	case SwqosTypeSolami:
-		endpoint, ok := solamiEndpoints[config.Region]
-		if !ok {
-			endpoint = solamiEndpoints[SwqosRegionDefault]
-		}
-		if config.CustomURL != "" {
-			endpoint = config.CustomURL
-		}
-		return NewSolamiClient(endpoint, config.APIKey), nil
-
-	case SwqosTypeLunarLander:
-		useQuic := config.Transport == nil || *config.Transport == soltradesdk.SwqosTransportQUIC
-		if config.Transport != nil && *config.Transport == soltradesdk.SwqosTransportGRPC {
-			return nil, &TradeError{Code: 400, Message: "LunarLander does not support the gRPC transport"}
-		}
-		if useQuic {
-			endpoint := config.CustomURL
-			if endpoint == "" {
-				endpoint = lunarLanderQuicEndpoints[config.Region]
-				if endpoint == "" {
-					endpoint = lunarLanderQuicEndpoints[SwqosRegionDefault]
-				}
-			} else if strings.HasPrefix(endpoint, "http://") || strings.HasPrefix(endpoint, "https://") {
-				endpoint = hostPortFromHTTP(endpoint, "16888")
-			}
-			return NewLunarLanderQuicClient(endpoint, config.APIKey, config.MEVProtection), nil
-		}
-		endpoint, ok := lunarLanderEndpoints[config.Region]
-		if !ok {
-			endpoint = lunarLanderEndpoints[SwqosRegionDefault]
-		}
-		if config.CustomURL != "" {
-			endpoint = config.CustomURL
-		}
-		return NewLunarLanderClient(endpoint, config.APIKey), nil
 
 	case SwqosTypeGlaive:
 		transport := soltradesdk.SwqosTransportQUIC

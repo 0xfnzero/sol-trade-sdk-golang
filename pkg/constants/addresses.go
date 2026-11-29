@@ -5,7 +5,7 @@ import "github.com/gagliardetto/solana-go"
 // Fee recipients
 var (
 	// Standard fee recipient for PumpFun
-	FEE_RECIPIENT = MustPublicKeyFromBase58("62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV")
+	FEE_RECIPIENT = MustPublicKeyFromBase58("2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp")
 
 	// Mayhem fee recipients (random selection supported)
 	MAYHEM_FEE_RECIPIENTS = []solana.PublicKey{
@@ -22,7 +22,7 @@ var (
 
 // PumpSwap fee recipients
 var (
-	PUMPSWAP_FEE_RECIPIENT = MustPublicKeyFromBase58("62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV")
+	PUMPSWAP_FEE_RECIPIENT = MustPublicKeyFromBase58("2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp")
 )
 
 // MustPublicKeyFromBase58 parses a base58 public key or panics
@@ -36,13 +36,13 @@ func MustPublicKeyFromBase58(s string) solana.PublicKey {
 
 // Known normal fee recipients for bonding-curve mode validation.
 var PUMPFUN_NORMAL_FEE_RECIPIENTS = []solana.PublicKey{FEE_RECIPIENT,
-	MustPublicKeyFromBase58("7VtfL8fvgNfhz17qKRMjzQEXgbdpnHHHQRh54R9jP2RJ"),
-	MustPublicKeyFromBase58("7hTckgnGnLQR6sdH7YkqFTAA7VwTfYFaZ6EhEsU3saCX"),
-	MustPublicKeyFromBase58("9rPYyANsfQZw3DnDmKE3YCQF5E8oD89UXoHn9JFEhJUz"),
-	MustPublicKeyFromBase58("AVmoTthdrX6tKt4nDjco2D775W2YK3sDhxPcMmzUAmTY"),
-	MustPublicKeyFromBase58("CebN5WGQ4jvEPvsVU4EoHEpgzq1VV7AbicfhtW4xC9iM"),
-	MustPublicKeyFromBase58("FWsW1xNtWscwNmKv6wVsU1iTzRN6wmmk3MjxRP5tT7hz"),
-	MustPublicKeyFromBase58("G5UZAVbAf46s7cKWoyKu8kYTip9DGTpbLZ2qa9Aq69dP"),
+	MustPublicKeyFromBase58("DrcDxWxLi3i7Yd7cTyCyd44DE7pwS9BvFxSsPx1c7XTv"),
+	MustPublicKeyFromBase58("EAN7utdjyxhKVaqA69DRyxW5ffBhnidRZfifmfhwUgPm"),
+	MustPublicKeyFromBase58("Fso3Ggq2Um1pQT6Uzq8wDicgRh62vANYZUT8uqJd2fXh"),
+	MustPublicKeyFromBase58("BWNNnhN6id5j71h5wfkzmXjnV2fgF9zA61FqGJJjnakw"),
+	MustPublicKeyFromBase58("Eh7hTLi6iMbT55jAEYVgtN5QaSb6z9Ytzwxs2LGG5qg4"),
+	MustPublicKeyFromBase58("3Mqk6qHEj7r3TFNFYjCP85a5venbp2mefYQTSKVVchBC"),
+	MustPublicKeyFromBase58("A3cm36KqisUXVTSRCK6VQ7kvXLene4gsbQedhcd5MujQ"),
 }
 
 func IsMayhemFeeRecipient(key solana.PublicKey) bool {
@@ -54,6 +54,7 @@ func IsMayhemFeeRecipient(key solana.PublicKey) bool {
 	return false
 }
 func ReconcileMayhemModeForTrade(flag *bool, key solana.PublicKey) bool {
+	key = RotatePumpFeeRecipient(key)
 	if key.IsZero() {
 		return flag != nil && *flag
 	}
@@ -70,6 +71,7 @@ func ReconcileMayhemModeForTrade(flag *bool, key solana.PublicKey) bool {
 	return *flag
 }
 func FeeRecipientOKForBondingCurveMode(key solana.PublicKey, mayhem bool) bool {
+	key = RotatePumpFeeRecipient(key)
 	reserved := IsMayhemFeeRecipient(key)
 	normal := false
 	for _, k := range PUMPFUN_NORMAL_FEE_RECIPIENTS {
@@ -82,4 +84,15 @@ func FeeRecipientOKForBondingCurveMode(key solana.PublicKey, mayhem bool) bool {
 		return reserved || (!normal && !key.IsZero())
 	}
 	return normal || (!reserved && !key.IsZero())
+}
+
+var retiredPumpFeeRecipients = []solana.PublicKey{MustPublicKeyFromBase58("62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV"), MustPublicKeyFromBase58("7VtfL8fvgNfhz17qKRMjzQEXgbdpnHHHQRh54R9jP2RJ"), MustPublicKeyFromBase58("7hTckgnGnLQR6sdH7YkqFTAA7VwTfYFaZ6EhEsU3saCX"), MustPublicKeyFromBase58("9rPYyANsfQZw3DnDmKE3YCQF5E8oD89UXoHn9JFEhJUz"), MustPublicKeyFromBase58("AVmoTthdrX6tKt4nDjco2D775W2YK3sDhxPcMmzUAmTY"), MustPublicKeyFromBase58("CebN5WGQ4jvEPvsVU4EoHEpgzq1VV7AbicfhtW4xC9iM"), MustPublicKeyFromBase58("FWsW1xNtWscwNmKv6wVsU1iTzRN6wmmk3MjxRP5tT7hz"), MustPublicKeyFromBase58("G5UZAVbAf46s7cKWoyKu8kYTip9DGTpbLZ2qa9Aq69dP")}
+
+func RotatePumpFeeRecipient(key solana.PublicKey) solana.PublicKey {
+	for i, old := range retiredPumpFeeRecipients {
+		if key == old {
+			return PUMPFUN_NORMAL_FEE_RECIPIENTS[i]
+		}
+	}
+	return key
 }
