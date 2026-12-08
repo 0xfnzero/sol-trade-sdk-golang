@@ -7,6 +7,8 @@ import (
 )
 
 // PumpBlock0Fee is caller-maintained Global state and intended execution slot.
+// Also supply the curve creation slot and immutable exempt creator. Missing context
+// or a zero creation slot retains legacy zero tax, not proof of exemption.
 type PumpBlock0Fee struct {
 	Block0TaxBps uint64
 	CurrentSlot  uint64

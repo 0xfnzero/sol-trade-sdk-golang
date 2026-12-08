@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/calc"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/constants"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/calc"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/common"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/constants"
 	"github.com/gagliardetto/solana-go"
 )
 

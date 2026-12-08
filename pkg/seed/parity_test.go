@@ -2,10 +2,10 @@ package seed_test
 
 import (
 	"bytes"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/constants"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/instruction"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/security"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/seed"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/constants"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/instruction"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/security"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/seed"
 	"github.com/gagliardetto/solana-go"
 	"testing"
 )

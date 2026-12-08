@@ -1,4 +1,4 @@
-module github.com/0xfnzero/sol-trade-sdk-golang/v11
+module github.com/0xfnzero/sol-trade-sdk-golang/v12
 
 go 1.25.0
 

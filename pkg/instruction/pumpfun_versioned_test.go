@@ -2,8 +2,8 @@ package instruction
 
 import (
 	"encoding/binary"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/constants"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/common"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/constants"
 	"github.com/gagliardetto/solana-go"
 	"strings"
 	"testing"
@@ -155,7 +155,7 @@ func TestBlock0AllVersions(t *testing.T) {
 	}
 	g := make([]byte, 1104)
 	copy(g, []byte{167, 232, 232, 177, 200, 108, 114, 127})
-	binary.LittleEndian.PutUint64(g[1096:], 500)
+	binary.LittleEndian.PutUint64(g[1096:], 100)
 	fee, err := common.DecodePumpBlock0Fee(g, 100)
 	if err != nil {
 		t.Fatal(err)
@@ -170,9 +170,9 @@ func TestBlock0AllVersions(t *testing.T) {
 				var ixs []solana.Instruction
 				var err error
 				if buy {
-					ixs, err = PumpFunBuildBuyInstructions(&PumpFunBuildBuyParams{Payer: payer, InputMint: constants.SOL_TOKEN_ACCOUNT, OutputMint: mint, InputAmount: 1000000, ProtocolParams: &p, UseExactSolAmount: true})
+					ixs, err = PumpFunBuildBuyInstructions(&PumpFunBuildBuyParams{Payer: payer, InputMint: constants.SOL_TOKEN_ACCOUNT, OutputMint: mint, InputAmount: 1000000, SlippageBasisPoints: 50, ProtocolParams: &p, UseExactSolAmount: true})
 				} else {
-					ixs, err = PumpFunBuildSellInstructions(&PumpFunBuildSellParams{Payer: payer, OutputMint: constants.SOL_TOKEN_ACCOUNT, InputMint: mint, InputAmount: 1000000, ProtocolParams: &p})
+					ixs, err = PumpFunBuildSellInstructions(&PumpFunBuildSellParams{Payer: payer, OutputMint: constants.SOL_TOKEN_ACCOUNT, InputMint: mint, InputAmount: 1000000, SlippageBasisPoints: 50, ProtocolParams: &p})
 				}
 				if err != nil {
 					t.Fatal(err)

@@ -5,9 +5,9 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	soltradesdk "github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/instruction"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/subscription"
+	soltradesdk "github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/instruction"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/subscription"
 	"github.com/gagliardetto/solana-go"
 	"sort"
 )

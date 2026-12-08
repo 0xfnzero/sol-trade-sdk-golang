@@ -3,8 +3,8 @@ package subscription
 import (
 	"encoding/binary"
 	"encoding/json"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/common"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/instruction"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/common"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/instruction"
 	"github.com/gagliardetto/solana-go"
 	"os"
 	"strconv"

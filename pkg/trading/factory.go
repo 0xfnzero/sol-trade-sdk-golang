@@ -6,7 +6,7 @@ import (
 	"math/big"
 	"time"
 
-	soltradesdk "github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg"
+	soltradesdk "github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg"
 	"github.com/gagliardetto/solana-go"
 )
 

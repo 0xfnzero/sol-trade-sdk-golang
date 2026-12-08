@@ -1,17 +1,19 @@
-# sol-trade-sdk-golang v11.0.1
+# sol-trade-sdk-golang v12.0.1
 
-Released November 3, 2026.
+Released December 8, 2026.
 
 ## Changes
 
-Complete the Go v11 module migration in the protobuf source declaration and keep the trade SDK family aligned at 11.0.1. The earlier 11.0.0 releases remain available.
+Correct the outdated zero-rate Pump block0 documentation (0xfnzero/sol-trade-sdk#126). Mainnet Global was verified at 100 bps on December 6, 2026; always read the live rate. Clarify that event/manual parameters need both fee context and the immutable curve creation/exemption fields. Missing context still retains legacy zero-tax behavior and may produce overestimated output and tight-slippage failures. No RPC is added to the hot path and the rate is not hardcoded.
 
-Coordinate the trade SDK family with sol-parser-sdk 0.11.0 and solana-streamer-sdk 6.0.0. Rust parser adapters and examples use the published dependencies. Refresh all SDK navigation and installation versions. Existing V1/V2/V3 instruction selection and Auto / Official / Sequential routing behavior remain unchanged. Node.js and Python have no new trading behavior in this coordinated release.
+Extend native-language V1/V2/V3 buy/sell regression coverage to the observed 100 bps tax. Preserve payer-specific creator exemption.
+
+Also includes the previously unpublished block0 quote support, Pump/PumpSwap protocol recipient rotation and removal of Lunar Lander, Solami and NextBlock providers. Migrate retired provider configurations to supported providers.
 
 ## Migration
 
-Rust consumers using parser-adapter must upgrade their direct sol-parser-sdk dependency to 0.11.0; types from 0.10 and 0.11 are distinct. The public dependency change is released as a major family version. Go imports and go.mod must change from github.com/0xfnzero/sol-trade-sdk-golang/v10 to github.com/0xfnzero/sol-trade-sdk-golang/v11; run go get github.com/0xfnzero/sol-trade-sdk-golang/v11@v11.0.1 and go mod tidy. Node.js and Python package names are unchanged.
+Go users must update go.mod and all imports from github.com/0xfnzero/sol-trade-sdk-golang/v11 to github.com/0xfnzero/sol-trade-sdk-golang/v12.
 
 ## Validation
 
-Native trading regressions and official multi-hop examples were validated. Go validation includes an external consumer of the new module path. No live trade was broadcast.
+Native-language regression suites passed, including block0 buy/sell limits and creator exemption. Package builds and Go v12 external-consumer validation were exercised. No live transaction was broadcast.

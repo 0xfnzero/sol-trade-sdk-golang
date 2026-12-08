@@ -6,9 +6,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/calc"
-	"github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/constants"
-	dexparams "github.com/0xfnzero/sol-trade-sdk-golang/v11/pkg/params"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/calc"
+	"github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/constants"
+	dexparams "github.com/0xfnzero/sol-trade-sdk-golang/v12/pkg/params"
 	"github.com/gagliardetto/solana-go"
 )
 
